@@ -23,16 +23,9 @@ Copy [`skill.md`](./skill.md) and paste it into any AI tool's system prompt or i
 
 ---
 
-## Option 3 — MCP Server (for Claude Desktop and AI agents)
+## Option 3 — Remote MCP Server ⚡ (easiest — no install)
 
-The MCP server lets Claude act fully autonomously — reading PDFs from your filesystem and saving unlocked files directly, no copy-paste needed.
-
-### Install
-
-```bash
-cd mcp-server
-npm install
-```
+Connect directly to our hosted MCP server. No download, no setup.
 
 ### Add to Claude Desktop
 
@@ -45,23 +38,44 @@ Edit your Claude Desktop config file:
 {
   "mcpServers": {
     "unlockpdf": {
+      "type": "sse",
+      "url": "https://unlockpdf.dev/mcp"
+    }
+  }
+}
+```
+
+Restart Claude Desktop. You'll see "unlockpdf" in the tools panel instantly.
+
+### Use it
+
+Just tell Claude:
+- *"Unlock this PDF, password is abc123"*
+- *"Remove the password from my PDF"*
+- *"How many free unlocks do I have left today?"*
+
+Claude will call the MCP tools automatically.
+
+### Local MCP Server (alternative)
+
+If you prefer to run it locally instead:
+
+```bash
+cd mcp-server
+npm install
+```
+
+Then use this config instead:
+```json
+{
+  "mcpServers": {
+    "unlockpdf": {
       "command": "node",
       "args": ["/absolute/path/to/unlockpdf-skill/mcp-server/index.js"]
     }
   }
 }
 ```
-
-Restart Claude Desktop. You'll see "unlockpdf" appear in the tools panel.
-
-### Use it
-
-Just tell Claude:
-- *"Unlock the PDF at ~/Downloads/document.pdf, password is abc123"*
-- *"Remove the password from this PDF and save it to my desktop"*
-- *"How many free unlocks do I have left today?"*
-
-Claude will call the MCP tools automatically.
 
 ### Available tools
 
