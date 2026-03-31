@@ -1,0 +1,20 @@
+{
+  "name": "unlockpdf-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for unlocking PDF passwords via unlockpdf.dev",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "unlockpdf-mcp": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "form-data": "^4.0.0",
+    "node-fetch": "^3.3.2"
+  },
+  "keywords": ["mcp", "pdf", "unlock", "password", "ai", "claude"],
+  "license": "MIT"
+}
